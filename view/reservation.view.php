@@ -41,11 +41,11 @@ $reservations = $reservation->getallresrvation($_SESSION['user_id']);
             theme: {
                 extend: {
                     colors: {
-                        "primary": "#ac8a72",
-                        "background-light": "#f7f7f6",
-                        "background-dark": "#1c1916",
-                        "kari-cream": "#E3CAA5",
-                        "kari-earth": "#AD8B73",
+                        "primary": "#6B4226",
+                        "background-light": "#FFFCF8",
+                        "background-dark": "#2B1B12",
+                        "kari-cream": "#F3ECE2",
+                        "kari-earth": "#A47148",
                     },
                     fontFamily: {
                         "display": ["Inter", "sans-serif"]

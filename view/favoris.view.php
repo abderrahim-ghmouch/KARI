@@ -40,10 +40,10 @@ $favorites = $favorite->getAllFavoritesByUser($_SESSION['user_id']);
             theme: {
                 extend: {
                     colors: {
-                        "primary": "#ac8a72",
-                        "background-light": "#f7f7f6",
-                        "background-dark": "#1c1916",
-                        "earthy-beige": "#E3CAA5",
+                        "primary": "#6B4226",
+                        "background-light": "#FFFCF8",
+                        "background-dark": "#2B1B12",
+                        "earthy-beige": "#F3ECE2",
                     },
                     fontFamily: {
                         "display": ["Inter", "sans-serif"]
@@ -66,11 +66,11 @@ $favorites = $favorite->getAllFavoritesByUser($_SESSION['user_id']);
 
         .fill-primary {
             font-variation-settings: 'FILL' 1;
-            color: #ac8a72;
+            color: #6B4226;
         }
 
         body {
-            background-color: #E3CAA5;
+            background-color: #F3ECE2;
           
         }
     </style>

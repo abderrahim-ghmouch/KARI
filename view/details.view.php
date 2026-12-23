@@ -57,11 +57,11 @@ $reviews = $review->getReviewsByRentalId($rental_id);
             theme: {
                 extend: {
                     colors: {
-                        "deep-navy": "#AD8B73",
-                        "slate-blue": "#CEAB93",
-                        "cream": "#E3CAA5",
-                        "cream-border": "#CEAB93",
-                        "background-dark": "#101c22",
+                        "deep-navy": "#6B4226",
+                        "slate-blue": "#A47148",
+                        "cream": "#F3ECE2",
+                        "cream-border": "#D4B896",
+                        "background-dark": "#2B1B12",
                     },
                     fontFamily: {
                         "display": ["Plus Jakarta Sans", "Noto Sans", "sans-serif"],

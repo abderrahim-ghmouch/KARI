@@ -33,12 +33,12 @@ $rentals = $rental->getAll();
             theme: {
                 extend: {
                     colors: {
-                        "primary": "#AD8B73",
-                        "background-light": "#E3CAA5",
-                        "background-dark": "#2C1810",
-                        "text-main": "#2C1810",
-                        "text-secondary": "#5D4037",
-                        "accent": "#CEAB93",
+                        "primary": "#6B4226",
+                        "background-light": "#F3ECE2",
+                        "background-dark": "#2B1B12",
+                        "text-main": "#2B1B12",
+                        "text-secondary": "#755B4A",
+                        "accent": "#A47148",
                     },
                     fontFamily: {
                         "display": ["Plus Jakarta Sans", "sans-serif"]

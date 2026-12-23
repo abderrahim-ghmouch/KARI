@@ -34,12 +34,12 @@ $rentals = $rental->getByHostId($user_Id);
             theme: {
                 extend: {
                     colors: {
-                        "earth-nav": "#AD8B73",
-                        "earth-bg": "#aa7b35ff",
-                        "earth-accent": "#CEAB93",
-                        "earth-text": "#5C4033",
-                        "background-light": "#E3CAA5",
-                        "background-dark": "#1a100a",
+                        "earth-nav": "#6B4226",
+                        "earth-bg": "#8B5E3C",
+                        "earth-accent": "#D4B896",
+                        "earth-text": "#2B1B12",
+                        "background-light": "#F3ECE2",
+                        "background-dark": "#2B1B12",
                     },
                     fontFamily: {
                         "display": ["Plus Jakarta Sans", "sans-serif"]
@@ -75,10 +75,10 @@ $rentals = $rental->getByHostId($user_Id);
 </head>
 
 <body
-    class="bg-[#E3CAA5] dark:bg-[#1a100a] text-[#5C4033] dark:text-[#E3CAA5] font-display min-h-screen flex flex-col overflow-x-hidden">
+    class="bg-[#F3ECE2] dark:bg-[#2B1B12] text-[#2B1B12] dark:text-[#F3ECE2] font-display min-h-screen flex flex-col overflow-x-hidden">
 
     <header
-        class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#CEAB93] dark:border-b-stone-800 bg-[#AD8B73] px-4 md:px-10 py-3 shadow-md">
+        class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#D4B896] dark:border-b-stone-800 bg-[#6B4226] px-4 md:px-10 py-3 shadow-md">
         <div class="flex items-center gap-8">
             <div class="flex items-center gap-4 text-white">
                 <div class="size-8 text-[#E3CAA5]">
@@ -106,7 +106,7 @@ $rentals = $rental->getByHostId($user_Id);
     </header>
 
     <main
-        class="flex-1 flex flex-col items-center py-8 px-4 md:px-8 lg:px-12 w-full max-w-[1440px] mx-auto bg-[#E3CAA5] dark:bg-[#1a100a]">
+        class="flex-1 flex flex-col items-center py-8 px-4 md:px-8 lg:px-12 w-full max-w-[1440px] mx-auto bg-[#F3ECE2] dark:bg-[#2B1B12]">
 
         <div class="w-full flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
             <div class="flex flex-col gap-1">
