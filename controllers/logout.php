@@ -3,5 +3,6 @@ session_start();
 
 session_destroy();
 
-header("location: ../../view/login.view.php");
+header("Location: ../view/login.view.php");
+exit();
 

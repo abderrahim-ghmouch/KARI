@@ -189,7 +189,7 @@ $rentals = $rental->getByHostId($user_Id);
                                             <span class="material-symbols-outlined text-[20px]">edit</span>
                                         </button>
 
-                                        <form action="/../controllers/delete_rental.php" method="POST">
+                                        <form action="../controllers/delete_rental.php" method="POST">
                                             <input type="hidden" name="rental_id" value="<?= $rental->getId() ?>">
                                             <button type="submit"
                                                 class="rounded-md p-2 text-stone-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400 transition-colors"
@@ -344,7 +344,7 @@ $rentals = $rental->getByHostId($user_Id);
                                 class="material-symbols-outlined">close</span></button>
                     </div>
 
-                    <form action="/../controllers/update_rental.php" method="POST" enctype="multipart/form-data"
+                    <form action="../controllers/update_rental.php" method="POST" enctype="multipart/form-data"
                         class="p-6 space-y-6">
                         <input type="hidden" name="rental_id" id="update_rental_id">
 

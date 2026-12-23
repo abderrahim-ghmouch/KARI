@@ -30,7 +30,10 @@ private function connect(){
 try{
 
     $dsn = "mysql:host={$this->host};dbname={$this->dbname};charset=utf8mb4";
-    $this->pdo = new PDO($dsn,$this->username,$this->password);
+    $this->pdo = new PDO($dsn, $this->username, $this->password, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    ]);
 
 }catch(PDOException $e){
     echo  $e->getMessage();

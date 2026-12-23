@@ -1,11 +1,8 @@
--- Active: 1764859452169@@127.0.0.1@3306@KARI
 <?php
-
+session_start();
 if (isset($_SESSION['user_id'])) {
-
-    $user_Id = $_SESSION['user_id'];
-    header(header: "location: ./profile.view.php");
-
+    header("Location: ./profile.view.php");
+    exit();
 }
 ?>
 

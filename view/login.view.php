@@ -1,9 +1,9 @@
 <?php
-
-include  "../controllers/User.php";
-
-
-
+session_start();
+if (isset($_SESSION['user_id'])) {
+    header("Location: ./profile.view.php");
+    exit();
+}
 ?>
 
 <!DOCTYPE html>

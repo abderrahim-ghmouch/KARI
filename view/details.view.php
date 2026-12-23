@@ -11,7 +11,17 @@ include __DIR__ . "/../src/review.php";
 
 $rental = new Rental();
 
-$rental_details = $rental->getById($_GET['rental_id']);
+$rental_id = $_GET['rental_id'] ?? null;
+if (!$rental_id) {
+    header("Location: ./home.view.php");
+    exit();
+}
+
+$rental_details = $rental->getById($rental_id);
+if (!$rental_details) {
+    header("Location: ./home.view.php");
+    exit();
+}
 
 $host = new Host();
 
@@ -19,7 +29,7 @@ $host_details = $host->getById($rental_details->getHostId());
 
 $review = new Review();
 
-$reviews = $review->getReviewsByRentalId($_GET['rental_id']);
+$reviews = $review->getReviewsByRentalId($rental_id);
 
 ?>
 
@@ -124,7 +134,7 @@ $reviews = $review->getReviewsByRentalId($_GET['rental_id']);
                     </p>
                 </div>
                 <div class="pb-8">
-                    <h2 class="text-2xl font-bold mb-6 text-deep-navy">Hosted by <?= $host_details->getFullName() ?>
+                    <h2 class="text-2xl font-bold mb-6 text-deep-navy">Hosted by <?= $host_details ? $host_details->getFullName() : 'Host' ?>
                     </h2>
                     <div class="flex flex-col md:flex-row gap-8 items-start">
                         <div class="flex flex-col gap-2 min-w-[300px]">
@@ -139,7 +149,7 @@ $reviews = $review->getReviewsByRentalId($_GET['rental_id']);
                 </div>
             </div>
             <div class="lg:col-span-2">
-                <form method="post" action="../controllers/add_reservation.php" ;
+                <form method="post" action="../controllers/add_reservation.php"
                     class="sticky top-28 bg-cream dark:bg-background-dark border border-cream-border dark:border-gray-700 rounded-xl shadow-[0_6px_16px_rgba(0,0,0,0.12)] p-6">
                     <input type="hidden" name="rental_id" value="<?= $rental_details->getId() ?>" />
                     <input type="hidden" name="price" value="<?= $rental_details->getPrice() ?>" />
@@ -197,7 +207,7 @@ $reviews = $review->getReviewsByRentalId($_GET['rental_id']);
                 </div>
             </div>
             <div class="lg:col-span-2 flex flex-col gap-8">
-                <form method="post" action="../controllers/add_review.php" ;
+                <form method="post" action="../controllers/add_review.php"
                     class="bg-cream dark:bg-background-dark border border-cream-border dark:border-gray-700 rounded-xl shadow-[0_6px_16px_rgba(0,0,0,0.12)] p-6">
                     <h2 class="text-2xl font-bold mb-6 text-deep-navy">Leave a Review</h2>
                     <input type="hidden" name="rental_id" value="<?= $rental_details->getId() ?>" />
@@ -240,9 +250,10 @@ $reviews = $review->getReviewsByRentalId($_GET['rental_id']);
                                     <?php 
                                         $traveler = new Traveler();
                                         $user_details = $traveler->getById($rev->getUserId());
+                                        $reviewer_name = $user_details ? $user_details->getFullName() : 'User';
                                     ?>
                                     <div>
-                                        <h4 class="font-bold text-base text-deep-navy dark:text-white"><?= $user_details->getFullName() ?> - <?= $rev->getRating() ?> <span class="material-symbols-outlined text-slate-blue">star</span></h4>
+                                        <h4 class="font-bold text-base text-deep-navy dark:text-white"><?= $reviewer_name ?> - <?= $rev->getRating() ?> <span class="material-symbols-outlined text-slate-blue">star</span></h4>
                                         <p class="text-sm text-gray-500"><?= $rev->getCreatedAt() ?></p>
                                     </div>
                                 </div>

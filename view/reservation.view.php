@@ -1,6 +1,11 @@
 <?php
 session_start();
 
+if (!isset($_SESSION['user_id'])) {
+    header("Location: ./login.view.php");
+    exit();
+}
+
 include __DIR__ . "/../src/Database.php";
 include __DIR__ . "/../src/reservation.php";
 include __DIR__ . "/../src/rentale.php";
@@ -137,7 +142,8 @@ $reservations = $reservation->getallresrvation($_SESSION['user_id']);
                         <?php foreach($reservations as $reservation): ?>
                             <?php 
                                 $rental = new Rental();
-                                $rental_details = $rental->getById($reservation->getRentalId());    
+                                $rental_details = $rental->getById($reservation->getRentalId());
+                                if (!$rental_details) continue;
                             ?>
                             <div
                                 class="flex flex-col md:flex-row items-stretch justify-between gap-6 rounded-xl bg-white p-6 shadow-sm border border-black/5 hover:shadow-md transition-shadow">
@@ -156,6 +162,7 @@ $reservations = $reservation->getallresrvation($_SESSION['user_id']);
                                             <span class="text-[#7b746f] text-xs font-medium">Reservation #KA-29482</span>
                                         </div>
                                         <h3 class="text-[#151413] text-xl font-black leading-tight">
+                                            <?= $rental_details->getTitle() ?>
                                         </h3>
                                         <div class="flex items-center gap-1 text-[#7b746f] text-sm">
                                             <span class="material-symbols-outlined text-base">location_on</span>

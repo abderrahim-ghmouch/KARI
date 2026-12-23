@@ -77,7 +77,7 @@ class User
 
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if (password_verify($password, $user['passwd'])) {
+        if ($user && password_verify($password, $user['passwd'])) {
 
             return $user;
         } else {

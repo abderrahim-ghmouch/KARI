@@ -274,7 +274,7 @@ class Rental
 
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        return $result['image_name'];
+        return $result ? $result['image_name'] : null;
     }
 
     private function uploadImage($file)
@@ -291,8 +291,11 @@ class Rental
 
     private function deleteImage($imageName)
     {
+        if (empty($imageName)) {
+            return;
+        }
         $imagePath = __DIR__ . "/../images/" . $imageName;
-        if (file_exists($imagePath)) {
+        if (is_file($imagePath)) {
             unlink($imagePath);
         }
     }
@@ -322,7 +325,7 @@ class Rental
 
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        return round($result['average_rating'], 2);
+        return $result['average_rating'] !== null ? round((float)$result['average_rating'], 2) : 0;
     }
 
 }

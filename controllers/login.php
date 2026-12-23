@@ -13,14 +13,18 @@ $loggedInUser=$logUser->login($email,$password);
 
 if ($loggedInUser) {
     $_SESSION['user_id'] = $loggedInUser['ID'];
-    $_SESSION['role'] = $loggedInUser['roles']; 
-    if($loggedInUser['roles']=='traveler'){
-            header("location: ./../view/home.view.php");
-    }if($loggedInUser['roles']=='host'){
-
-    header("location: ./../view/host.dashboard.view.php");
-}
-
-} else{
-    header("location: ./../view/login.view.php"); 
+    $_SESSION['role'] = $loggedInUser['roles'];
+    if ($loggedInUser['roles'] == 'traveler') {
+        header("Location: ../view/home.view.php");
+        exit();
+    } elseif ($loggedInUser['roles'] == 'host') {
+        header("Location: ../view/host.dashboard.view.php");
+        exit();
+    } else {
+        header("Location: ../view/home.view.php");
+        exit();
+    }
+} else {
+    header("Location: ../view/login.view.php");
+    exit();
 }

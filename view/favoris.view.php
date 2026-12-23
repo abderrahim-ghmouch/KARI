@@ -2,6 +2,11 @@
 
 session_start();
 
+if (!isset($_SESSION['user_id'])) {
+    header("Location: ./login.view.php");
+    exit();
+}
+
 include __DIR__ . "/../src/Database.php";
 include __DIR__ . "/../src/rentale.php";
 include __DIR__ . "/../src/favorite.php";
@@ -126,7 +131,7 @@ $favorites = $favorite->getAllFavoritesByUser($_SESSION['user_id']);
                         <div class="flex flex-col gap-2">
                             <h1 class="text-[#151413] text-4xl font-black leading-tight tracking-[-0.033em]">Your
                                 Favorites</h1>
-                            <p class="text-[#5c5652] text-lg font-medium">8 properties saved to your list</p>
+                            <p class="text-[#5c5652] text-lg font-medium"><?= count($favorites) ?> properties saved to your list</p>
                         </div>
                         <div class="flex gap-2">
                             <button
@@ -162,6 +167,7 @@ $favorites = $favorite->getAllFavoritesByUser($_SESSION['user_id']);
                         <?php foreach ($favorites as $favorite): 
                             $rental = new Rental();
                             $rental = $rental->getById($favorite->getRentalId());
+                            if (!$rental) continue;
                         ?>
                             <div class="flex flex-col gap-3 group cursor-pointer">
                                 <div class="relative w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl shadow-sm overflow-hidden"

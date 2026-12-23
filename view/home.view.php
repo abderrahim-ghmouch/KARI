@@ -100,7 +100,7 @@ $rentals = $rental->getAll();
             href="favoris.view.php">Wishlists</a>
 
         <a class="text-[#151413] text-sm font-semibold leading-normal hover:text-primary transition-colors"
-            href="resirvation.view.php">Trips</a>
+            href="reservation.view.php">Trips</a>
 
         <a class="text-[#151413] text-sm font-semibold leading-normal hover:text-primary transition-colors"
             href="profile.view.php">profile</a>
@@ -260,40 +260,3 @@ $rentals = $rental->getAll();
 </body>
 
 </html>
-
-<!DOCTYPE html>
-<html class="light" lang="en">
-
-<head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Guest Personal Dashboard</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#AD8B73", // Main navigation links, buttons (mapped from darker earthy tone)
-                        "secondary": "#CEAB93", // Card backgrounds, favorite icons
-                        "canvas": "#E3CAA5", // Canvas/Background
-                        "status-badge": "#AD8B73", // Booking status badges
-                        "text-dark": "#4A3B32", // Darker text for contrast on earthy background
-                        "text-light": "#6D5446", // Secondary text
-                        "background-light": "#E3CAA5", // Using the requested canvas color
-                        "background-dark": "#2C241F",
-                    },
-                    fontFamily: {
-                        "display": ["Plus Jakarta Sans", "sans-serif"]
-                    },
-                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
-                },
-            },
-        }
-    </script>

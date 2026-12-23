@@ -13,10 +13,8 @@ $user = new User($name, $lastname, $email, $password_hashed, $role);
 
 
 if ($user->register()) {
-    
     header("Location: ../view/login.view.php");
-
-
+    exit();
 } else {
     echo "Error: Registration failed.";
 }
